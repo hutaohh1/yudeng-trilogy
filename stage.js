@@ -941,8 +941,8 @@
       if(g.room==='S08')this.railStrike(g);
       if(g.area.home)this.handoff(g);
       if(g.room==='S07'&&g.mine.echo)this.wellShadows(g);
-      if(g.embrace>0)this.catchHome(g);
-      else if(g.room==='S09'&&g.step===11&&!g.qi&&g.roomTime-g.releasedAt[10]<1.21&&
+      if(g.embrace>0&&this.images['home-catch'])this.catchHome(g);
+      else if(g.room==='S09'&&g.step===11&&this.images['home-catch']&&!g.qi&&g.roomTime-g.releasedAt[10]<1.21&&
         g.az.onGround&&!g.az.vx&&!g.az.attack&&!g.az.dodge&&Math.abs((g.qiBody.x-g.az.x)*g.az.face-54)<.01)this.rescue(g);
       else if(g.area.handover){
         this.hero(g);

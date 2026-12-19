@@ -58,14 +58,9 @@
       }
       c.restore();
     }
-    water(bg){
-      const c=this.c,t=this.time;
-      for(const [x,y,w,h] of [[0,652,1280,68],[87,336,239,26],[454,335,138,23],[0,372,139,52],[709,355,219,26]]){
-        for(let i=0;i<h;i+=2){
-          const dx=sin(t*2.6+i*.46)*2.95+sin(i*.73-t*4.5)*1.65;
-          c.drawImage(bg,x+6+dx,y+i,w-12,2,x+6,y+i,w-12,2);
-        }
-      }
+    water(g){
+      const t=this.time;
+      RiverScene.surface(this,g);
       this.layer('prowBase');
       this.layer('prow',0,sin(2.2*t)*.55,sin(2.2*t)*.0062,584,475);
     }
@@ -163,13 +158,10 @@
       this.layer(id,0,0,-.20*lift,x+w*.16,y+h-5,1,1+.53*lift);
     }
     bridge(g){
-      const t=this.time,c=this.c;
+      const t=this.time;
       this.layer('flagBase');
-      const [u,v,w,h,x,y]=layerRects.flag;
-      for(let i=0;i<w;i+=3){
-        const offset=i/w*(sin(7*t-.076*i)*7+sin(t*4-i*.035)*4);
-        c.drawImage(this.images.layers,u+i,v,3,h,x+i,y+Math.round(offset),3,h);
-      }
+      const [,,,h,x,y]=layerRects.flag,wind=YuEnvironment.wind(t-.7);
+      this.layer('flag',0,0,.086*wind+.036*sin(t*5),x,y+h/2,.96+.04*wind,1+.09*sin(t*4.7));
       const k=g.step>2?1:g.progress;
       this.layer('basketBase');
       const dx=k*132,dy=24*k;
@@ -303,7 +295,7 @@
         return;
       }
       switch(id){
-        case 'S01':this.water(bg);break;
+        case 'S01':this.water(g);break;
         case 'S03':{
           const rock=s===0?.12*sin(t*3.48)+.032*sin(7*t):0;
           this.layer('cartWheel',0,0,rock);

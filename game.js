@@ -16,7 +16,8 @@
   const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
   const images={},pending=new Map();
   const chapters=[[],[],[],[],[...YuEnvironment.seasons]];
-  const common=['cast','props','layers','river-relics','art-surge','art-spark','art-signals','art-evidence',
+  const opening=['title','layers','art-flow'];
+  const common=[...opening,'cast','props','river-relics','art-surge','art-spark','art-signals','art-evidence',
     'art-town-map','art-mountain-map','prop-ready','prop-unlit','M01','M02','M03',
     ...YuEnvironment.assets.filter(key=>!YuEnvironment.seasons.includes(key))];
   for(const room of Object.values(MountainRooms)){
@@ -26,7 +27,8 @@
     if(/^(azhao-|qiliang-)/.test(id))common.push(id);
     else chapters[MountainRooms[a.room].chapter].push(id);
   }
-  chapters[2].push('actors','shaft','wick','chest','wheel','art-rubbing','art-housing','art-silk','M32');
+  // The S09 rescue also uses the paired catch drawn for T10.
+  chapters[2].push('actors','shaft','wick','chest','wheel','art-rubbing','art-housing','art-silk','M32','home-catch');
   chapters[3].push('actors','puppet-charge','puppet-lock','puppet-guard','M32');
   chapters[4].push('round-door','prop-square','dyed');
   const all=[...new Set([...common,...chapters.flat(),...Object.keys(motionData)])];
@@ -540,7 +542,7 @@
     }
   }
   async function boot(){
-    await load(location.protocol==='file:'?all:['title'],$('wickLoad'));
+    await load(location.protocol==='file:'?all:opening,$('wickLoad'));
     new GameApp(images);
   }
   boot().catch(e=>{console.error(e);$('loading').innerHTML='画卷载入失败 <button id="reload" class="primary">重新点灯</button>';$('reload').onclick=()=>location.reload();});
