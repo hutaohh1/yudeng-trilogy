@@ -1,0 +1,1 @@
+window.propsRects={"lantern_on": [3, 3, 123, 250], "lantern_post": [387, 3, 133, 250], "old_contract": [771, 3, 294, 245], "lever": [1155, 3, 273, 183], "town_lamp": [3, 259, 188, 250], "ladder": [387, 259, 89, 250], "rock_ledge": [771, 259, 365, 224], "wood_dock": [1155, 259, 378, 147], "branch_platform": [3, 515, 378, 112], "tile_roof": [387, 515, 378, 223]};

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>余灯 · 河镇 · 山神 · 守灯夜</title>
+  <link rel="icon" href="assets/art-salvage.webp">
+  <link rel="preload" as="image" href="assets/title.webp">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="folio.css">
+  <link rel="stylesheet" href="journey.css">
+</head>
+<body>
+  <main id="world">
+    <canvas id="stage" width="1280" height="720" tabindex="0" aria-label="余灯，三章巡灯。方向键移动，空格跳跃，E交互，J挥杆，Q收灯，H巡灯册。"></canvas>
+    <div id="shade"></div>
+    <div id="hud" hidden>
+      <section id="place">
+        <div class="seal">余<br>灯</div>
+        <div><div class="row"><h1></h1><span id="health"></span></div><span id="goal"></span></div>
+      </section>
+      <nav>
+        <button id="tour" class="icon" title="五镇值守簿" aria-label="五镇值守簿" hidden><i data-lucide="map"></i></button>
+        <button id="swap" class="icon" title="切换角色" aria-label="切换角色"><i data-lucide="repeat-2"></i></button>
+        <button id="book" class="icon" title="巡灯册" aria-label="巡灯册"><i data-lucide="book-open"></i></button>
+        <button id="sound" class="icon"></button>
+        <button id="full" class="icon" title="全屏" aria-label="全屏"><i data-lucide="maximize"></i></button>
+        <button id="pause" class="icon" title="暂停" aria-label="暂停"><i data-lucide="pause"></i></button>
+      </nav>
+      <div id="notice" role="status" hidden></div>
+      <div id="warning" role="alert" hidden></div>
+      <div id="actor"></div>
+      <div id="watchMeter" hidden></div>
+      <div id="touch"></div>
+    </div>
+    <div id="gallery" hidden>
+      <select id="clip" aria-label="场景与动作"></select>
+      <div class="row">
+        <button id="last" class="icon" title="上一段" aria-label="上一段"><i data-lucide="skip-back"></i></button>
+        <button id="previousFrame" class="icon" title="上一帧" aria-label="上一帧"><i data-lucide="step-back"></i></button>
+        <button id="play" class="icon"></button>
+        <button id="nextFrame" class="icon" title="下一帧" aria-label="下一帧"><i data-lucide="step-forward"></i></button>
+        <button id="next" class="icon" title="下一段" aria-label="下一段"><i data-lucide="skip-forward"></i></button>
+      </div>
+      <input id="scrub" type="range" min="0" max="1199" value="0" aria-label="动画进度">
+      <output id="count"></output>
+      <div class="row" id="stance">
+        <button id="flip" class="icon" aria-pressed="false" title="反向预览" aria-label="反向预览"><i data-lucide="flip-horizontal-2"></i></button>
+        <button id="footline" class="icon" aria-pressed="false" title="显示落脚线" aria-label="显示落脚线"><i data-lucide="footprints"></i></button>
+      </div>
+      <select id="rate" aria-label="播放速度"><option value=".25">0.25 ×</option><option value=".5">0.5 ×</option><option value="1" selected>1 ×</option><option value="1.5">1.5 ×</option></select>
+      <button id="leave" class="icon" title="返回游戏" aria-label="返回游戏"><i data-lucide="x"></i></button>
+    </div>
+    <section id="speech" hidden role="dialog" aria-labelledby="speaker">
+      <i id="portrait" aria-hidden="true" hidden></i>
+      <div><div class="row"><strong id="speaker"></strong><span id="position"></span></div><p id="line"></p></div>
+      <button id="continue" class="icon" title="继续" aria-label="继续"><i data-lucide="chevron-right"></i></button>
+    </section>
+    <dialog id="panel" aria-labelledby="heading"></dialog>
+    <dialog id="passage" aria-labelledby="passageLabel">
+      <strong id="passageLabel" role="status"></strong>
+      <progress id="chapterLoad" value="0" aria-label="载入进度"></progress>
+      <button id="relight" class="primary" hidden>继续载入</button>
+    </dialog>
+    <div id="loading" role="status"><span>渡口点灯</span><progress id="wickLoad" aria-label="画卷载入" value="0"></progress></div>
+  </main>
+  <script src="assets/lucide.min.js"></script>
+  <script src="core.js"></script>
+  <script src="assets/ensemble.js"></script>
+  <script src="assets/dyed.js"></script>
+  <script src="assets/actors.js"></script>
+  <script src="assets/props.js"></script>
+  <script src="assets/motion.js"></script>
+  <script src="assets/layers.js"></script>
+  <script src="assets/actions.js"></script>
+  <script src="voyage.js"></script>
+  <script src="story.js"></script>
+  <script src="patrol.js"></script>
+  <script src="night.js"></script>
+  <script src="mine.js"></script>
+  <script src="encounter.js"></script>
+  <script src="chapter.js"></script>
+  <script src="environment.js"></script>
+  <script src="scenery.js"></script>
+  <script src="river.js"></script>
+  <script src="mine-art.js"></script>
+  <script src="stage.js"></script>
+  <script src="mechanisms.js"></script>
+  <script src="workshop.js"></script>
+  <script src="atlas.js"></script>
+  <script src="journal.js"></script>
+  <script src="gallery.js"></script>
+  <script src="controls.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

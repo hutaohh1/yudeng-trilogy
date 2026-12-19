@@ -1,0 +1,134 @@
+*{box-sizing:border-box;letter-spacing:0}
+:root{color-scheme:dark;--gold:#f4cf8a;--paper:#fcf1d5;--line:#e4c78c66;--ink:#0e1b1f;--jade:#a7d9c9}
+body{margin:0;background:#080e12;color:var(--paper);font:17px/1.65 "STSong","SimSun","Noto Serif CJK SC",serif;height:100dvh;display:grid;place-items:center;overflow:hidden}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit;touch-action:manipulation;accent-color:var(--gold);cursor:pointer}
+select{padding:4px;background:var(--ink);border:1px solid var(--line)}
+button{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:40px;padding:5px 14px}
+button:hover{color:white;background:#ffffff15}
+:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+button:disabled{opacity:.4;pointer-events:none}
+svg{width:21px;height:21px;stroke-width:1.6;flex:none}
+.icon{width:40px;height:40px;border-radius:50%;padding:0;color:#ffedc7}
+.icon:hover{background:#dca96937}
+.row,nav,.buttons,#place,#speech,#gallery,label{display:flex;align-items:center;gap:12px}
+#world{width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:relative;isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:none}
+#stage,#shade,#hud,#loading{position:absolute;inset:0;width:100%;height:100%;outline:none}
+#shade,#hud{pointer-events:none}
+#shade{background:linear-gradient(#04101a99,transparent 22%,transparent 86%,#08131836)}
+#hud button,nav{pointer-events:auto}
+#hud.quiet :is(#place,#actor,#watchMeter),#hud.quiet #touch button:not([data-action="left"],[data-action="right"],[data-action="recall"],[data-action="interact"]){display:none}
+#hud.quiet nav:not(:hover,:focus-within){opacity:.45}
+#place,nav{position:absolute;top:4%;text-shadow:0 2px 5px #061321,1px 1px 1px #03121c}
+#place{left:3.3%;align-items:stretch;background:linear-gradient(90deg,#07121885,transparent);padding-right:55px}
+.seal{background:#a53728ed;border:1px solid #ffcc90;outline:1px solid #9d3224;box-shadow:0 2px 10px #0005;transform:rotate(-3deg);color:#fff5ce;text-shadow:none;font:bold 20px/1.14 "KaiTi",serif;padding:5px;align-self:center}
+h1,h2,p,h3{margin:0}
+h1{font:bold 27px/1.35 "STKaiti","KaiTi",serif}
+#health{display:flex;align-items:center}
+.signal{display:block;flex:none;aspect-ratio:1;background:url(assets/art-signals.webp) 0 0/400% 400% no-repeat;filter:drop-shadow(0 2px 2px #120e09aa)}
+#health .signal{width:29px;margin:0 -4px;background-position:0 66.6667%}
+#health .off{background-position:33.3333% 66.6667%}
+#goal{font:16px/1.75 "Microsoft YaHei",sans-serif;color:#ffedc8}
+nav{right:3%;gap:4px;border-block:1px solid #fff2cd6b;background:#0a1c25b8;padding:1px 6px}
+nav button{position:relative}
+nav button:hover:after{content:attr(title);position:absolute;top:110%;background:#0a181dee;padding:2px 7px;white-space:nowrap;font-size:14px}
+#notice{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);text-align:center;min-width:30%;max-width:76%;padding:9px 28px;background:linear-gradient(90deg,transparent,#06151cef 9% 91%,transparent);text-shadow:0 2px 4px #000}
+#loading{background:#0f1a20;display:grid;place-items:center;color:var(--gold);font-size:24px}
+#speech{position:absolute;inset:auto 0 0;padding:3.6% 11% 3.2%;gap:5%;min-height:25%;background:linear-gradient(transparent,#07171cf2 25%,#06141b);cursor:pointer;text-shadow:0 1px 2px black}
+#speech>div{flex:1}
+#speaker{font-size:23px;color:var(--gold)}
+#position{font:14px Georgia,serif;color:#ddc79d}
+#line{font-size:21px;line-height:1.8;min-height:3.6em}
+dialog{color:inherit;background:linear-gradient(120deg,#19292cfa,#0a181efa);width:min(546px,92vw);max-height:92dvh;margin:auto;padding:28px 36px;border:1px solid var(--line);outline:1px solid #c9b27a44;outline-offset:-8px;box-shadow:0 18px 60px #0008;scrollbar-width:thin}
+dialog::backdrop{background:#020e1878}
+dialog.wide{width:min(800px,94vw)}
+dialog>.icon{position:absolute;top:18px;right:20px}
+dialog small{font-size:15px;color:var(--gold)}
+h2{font:bold 32px/1.35 "STKaiti","KaiTi",serif;margin:4px 0 18px}
+h3{font-size:20px;color:var(--gold)}
+dialog p{line-height:1.85;margin:8px 0 16px}
+.buttons{flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:15px}
+.command,.choice{border:1px solid var(--line);border-radius:3px}
+.primary{background:#efd095;color:#192328;font-weight:bold;border-radius:3px}
+.primary:hover{background:#ffdea1;color:#192328}
+label{justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1d59f28}
+input[type=checkbox]{width:21px;height:21px}
+.choice{width:100%;margin:6px 0;display:grid;grid-template-columns:1fr auto;text-align:left;padding:14px 18px;gap:1px 8px}
+.choice span{color:#b9cfc7;font-size:15px}
+.choice svg{grid-row:1/3;grid-column:2}
+#tabs{gap:0;border-bottom:1px solid var(--line);margin-bottom:14px}
+#tabs [aria-selected=true]{color:var(--gold);border-bottom:2px solid var(--gold)}
+#pages{min-height:245px}
+ol.route{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;list-style:none;padding:0;margin:0}
+.route li{display:flex;align-items:center;gap:8px;font-size:16px;padding:5px;color:#9fadaf}
+.route li.visited{color:var(--jade)}
+.route li.here{color:var(--gold);background:#ffd58518}
+.route b{font:15px Georgia}
+.route svg{width:15px;height:15px}
+.scene-art{width:100%;height:130px;object-fit:cover;object-position:center 55%}
+#hint{color:var(--jade)}
+.lamps{display:flex;justify-content:space-around;margin:22px 0}
+.lamps button{flex-direction:column}
+.lamp{display:block;width:66px;height:125px;background:url(assets/props.webp) 0 0/768px 384px no-repeat;filter:brightness(.23)}
+.lamps [data-lit="1"] .lamp{filter:brightness(.76) drop-shadow(0 0 10px #ffa5389c)}
+.lamps [data-lit="2"] .lamp{filter:brightness(1.4) drop-shadow(0 0 21px #ffa538)}
+#oldMap{width:100%;aspect-ratio:2.5;background:#dfc28e;display:block;max-height:46dvh;object-fit:contain;touch-action:none;cursor:crosshair}
+#adjust{justify-content:center;gap:2px}
+#puzzleNote{color:var(--jade);min-height:1.7em;margin:6px 0}
+#gallery{background:#07161bea;border-top:1px solid var(--line);padding:8px 2.6%;position:absolute;inset:auto 0 0;justify-content:center;gap:14px}
+#gallery .row{gap:0}
+#gallery [aria-pressed="true"]{color:var(--jade);background:#39796663}
+#gallery #clip{width:210px}
+#scrub{flex:1;min-width:50px}
+#count{min-width:74px;color:var(--gold);font:15px Georgia}
+#touch{display:none}
+@media (pointer:coarse){
+  #touch{display:flex;position:absolute;justify-content:space-between;left:2%;right:2%;bottom:3%}
+  #touch div{display:flex;gap:5px}
+  #touch button{background:#08161cbf;min-height:0;border:1px solid var(--line);touch-action:none}
+  #notice{bottom:21%}
+}
+@media(max-height:580px),(max-width:850px){
+  body{font-size:15px}
+  h1{font-size:20px}
+  #goal{font-size:13px}
+  #health .signal{width:22px;margin:0 -3px}
+  #place{gap:7px;padding-right:10px}
+  .seal{font-size:16px;padding:3px}
+  nav{padding:0 3px;gap:0}
+  .icon{width:33px;height:33px;min-height:0}
+  svg{width:17px;height:17px}
+  #speaker{font-size:18px}
+  #speech{padding:4% 7% 2%}
+  #line{font-size:16px}
+  #gallery{padding:4px;gap:5px}
+  #gallery select{max-width:32%}
+  dialog{padding:20px}
+  .route{grid-template-columns:repeat(2,1fr)}
+  h2{font-size:25px;margin-bottom:10px}
+  #notice{font-size:13px;width:max-content}
+  #touch .icon{height:38px;width:38px}
+}
+@media(max-width:770px){
+  #gallery{flex-wrap:wrap;gap:4px}
+  #gallery .icon{width:30px;height:30px}
+  #gallery #clip{max-width:145px;font-size:13px}
+  #gallery #rate{font-size:13px}
+  #gallery #count{min-width:52px;font-size:13px}
+  .lamps button{padding-inline:2px}
+}
+@media(max-width:600px) and (orientation:portrait){
+  #place{top:auto;bottom:105%;left:0}
+  nav{top:auto;bottom:105%;right:0}
+  #place .seal{display:none}
+  #goal{font-size:12px;max-width:160px;display:block}
+  #speech,#touch,#gallery{top:102%;bottom:auto}
+  #speech{padding:8px 18px}
+  #gallery{flex-wrap:wrap}
+  #gallery #clip{max-width:none}
+  #scrub{order:1;flex-basis:90%}
+  #notice{bottom:2%;max-width:95%}
+  #touch .icon{width:34px;height:34px}
+  #touch div{gap:2px}
+  #health .signal{width:19px}
+}
