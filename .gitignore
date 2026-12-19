@@ -1,0 +1,25 @@
+# Only the browser build belongs in this repository.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/动画预览.html
+!/*.js
+!/*.css
+!/assets/
+/assets/*
+!/assets/*.js
+!/assets/*.webp
+!/assets/*.wav
+!/assets/LICENSE
+
+# Local master atlas and superseded art.
+/cast.js
+/assets/cast.webp
+/assets/azhao-rice.webp
+/assets/quay.webp
+/assets/rear.webp
+/assets/reedbank.webp
+/assets/scene_*.webp
+/assets/town_*.webp
